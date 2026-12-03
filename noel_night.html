@@ -884,7 +884,7 @@
         <div class="header-green">
             <button class="edit-header-btn" onclick="editHeader()">Edit</button>
             <h1 id="headerTitle">NOEL NIGHT &amp; HOLY DAY MASSES</h1>
-            <h2 id="headerDate">DECEMBER 4 &amp; 8, 2026</h2>
+            <h2 id="headerDate" style="display: none;"></h2>
         </div>
 
         <div id="loadingMessage" class="loading">Loading sign-ups</div>
@@ -957,8 +957,8 @@
                     <input type="text" id="headerTitleInput" required placeholder="e.g., NOEL NIGHT &amp; HOLY DAY MASSES">
                 </div>
                 <div class="form-group">
-                    <label for="headerDateInput">Date:</label>
-                    <input type="text" id="headerDateInput" required placeholder="e.g., DECEMBER 4 &amp; 8, 2026">
+                    <label for="headerDateInput">Date (optional):</label>
+                    <input type="text" id="headerDateInput" placeholder="Leave blank to hide the date line">
                 </div>
                 <div class="modal-buttons">
                     <button type="button" class="btn btn-secondary" onclick="closeModal('editHeaderModal')">Cancel</button>
@@ -1028,7 +1028,7 @@
             { id: 'noel-dec8-1215pm', day: 'Tuesday, December 8, 2026', time: '12:15 pm', note: HOLY_DAY_NOTE, announcement: '' },
             { id: 'noel-dec8-5pm',    day: 'Tuesday, December 8, 2026', time: '5:00 pm',  note: HOLY_DAY_NOTE, announcement: '' }
         ];
-        const defaultHeader = { title: 'NOEL NIGHT & HOLY DAY MASSES', date: 'DECEMBER 4 & 8, 2026' };
+        const defaultHeader = { title: 'NOEL NIGHT & HOLY DAY MASSES', date: '' };  // dates are on each Mass card
         const copyDefaultMasses = () => JSON.parse(JSON.stringify(defaultMasses));
 
         // Masses listed for information only (no sign-up spots).
@@ -1170,7 +1170,9 @@
             // Noel Night keeps its own header so it never changes the Advent page's header
             const header = (allData && allData.noelHeader) || defaultHeader;
             document.getElementById('headerTitle').textContent = header.title;
-            document.getElementById('headerDate').textContent = header.date;
+            const dateLine = document.getElementById('headerDate');
+            dateLine.textContent = header.date || '';
+            dateLine.style.display = header.date ? '' : 'none';
         }
 
         function noelMasses() {
@@ -1401,7 +1403,7 @@
         function editHeader() {
             const header = allData.noelHeader || defaultHeader;
             document.getElementById('headerTitleInput').value = header.title;
-            document.getElementById('headerDateInput').value = header.date;
+            document.getElementById('headerDateInput').value = header.date || '';
             document.getElementById('editHeaderModal').style.display = 'block';
         }
 
@@ -1409,7 +1411,7 @@
             e.preventDefault();
             allData.noelHeader = {
                 title: document.getElementById('headerTitleInput').value,
-                date: document.getElementById('headerDateInput').value
+                date: document.getElementById('headerDateInput').value.trim()
             };
             await saveAllData();
             closeModal('editHeaderModal');
