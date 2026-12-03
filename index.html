@@ -1042,8 +1042,7 @@
             const note = document.createElement('div');
             note.className = 'other-masses';
             note.innerHTML = `
-                <div class="other-masses-title">Also on ${item.day} (no sign-up needed):</div>
-                <p>${item.time} · ${item.name}</p>
+                <p>${item.time} ${item.name}</p>
             `;
             return note;
         }
@@ -1256,7 +1255,7 @@
                         <button class="edit-announcement-btn" onclick="editAnnouncement('${mass.id}')" style="top: 50px; right: 10px;">📢 Note</button>
                         <h3>${mass.day}</h3>
                         <p><strong>${mass.time}</strong></p>
-                        ${mass.note ? `<p>${mass.note}</p>` : ''}
+                        ${(mass.note || '').split(/\s*·\s*/).filter(Boolean).map(line => `<p>${line}</p>`).join('')}
                     </div>
                     ${announcementHTML}
                     ${volunteerTableHTML}
