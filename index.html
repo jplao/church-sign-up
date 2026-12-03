@@ -890,12 +890,6 @@
         <div id="loadingMessage" class="loading">Loading sign-ups</div>
         <div id="errorMessage" class="error-message" style="display: none;"></div>
         <div id="massesContainer"></div>
-
-        <div class="other-masses">
-            <div class="other-masses-title">Also on Tuesday, December 8 (no sign-up needed):</div>
-            <p>10:15 am · Student Body Mass</p>
-            <p>7:00 pm · Spanish Mass</p>
-        </div>
     </div>
 
     <!-- Hidden Admin Toggle Button -->
@@ -1036,6 +1030,23 @@
         ];
         const defaultHeader = { title: 'NOEL NIGHT & HOLY DAY MASSES', date: 'DECEMBER 4 & 8, 2026' };
         const copyDefaultMasses = () => JSON.parse(JSON.stringify(defaultMasses));
+
+        // Masses listed for information only (no sign-up spots).
+        // Each note appears right after the Mass named in "after" (or at the bottom if that Mass is gone).
+        const listedOnlyMasses = [
+            { after: 'noel-dec8-830am', day: 'Tuesday, December 8', time: '10:15 am', name: 'Student Body Mass' },
+            { after: 'noel-dec8-5pm',   day: 'Tuesday, December 8', time: '7:00 pm',  name: 'Spanish Mass' }
+        ];
+
+        function listedOnlyNote(item) {
+            const note = document.createElement('div');
+            note.className = 'other-masses';
+            note.innerHTML = `
+                <div class="other-masses-title">Also on ${item.day} (no sign-up needed):</div>
+                <p>${item.time} · ${item.name}</p>
+            `;
+            return note;
+        }
 
         // ============================================
         // Google Sheets API Functions
@@ -1252,7 +1263,18 @@
                 `;
                 massDiv.id = `mass-${index}`;
                 container.appendChild(massDiv);
+
+                // Listed-only Masses that come right after this one
+                listedOnlyMasses
+                    .filter(item => item.after === mass.id)
+                    .forEach(item => container.appendChild(listedOnlyNote(item)));
             });
+
+            // Any listed-only Mass whose "after" Mass isn't on the page goes at the bottom
+            const shownIds = masses.map(m => m.id);
+            listedOnlyMasses
+                .filter(item => !shownIds.includes(item.after))
+                .forEach(item => container.appendChild(listedOnlyNote(item)));
 
             displayVolunteers();
         }
