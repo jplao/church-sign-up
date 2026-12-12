@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>St. Irenaeus Church Sign Up - Noel Night</title>
+    <title>St. Irenaeus Church Sign Up - Christmas</title>
     <style>
         * {
             margin: 0;
@@ -13,12 +13,15 @@
 
         body {
             font-family: 'Georgia', 'Times New Roman', serif;
-            background-color: #f5f9ff;
-            background-image:
-                radial-gradient(circle, #bfdbfe 4px, transparent 5px),
-                radial-gradient(circle, #fde68a 4px, transparent 5px);
-            background-size: 46px 46px;
-            background-position: 0 0, 23px 23px;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    #fef3f3 0px,
+                    #fef3f3 20px,
+                    #fee2e2 20px,
+                    #fee2e2 40px
+                ),
+                linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
             padding: 15px;
             line-height: 1.6;
             position: relative;
@@ -27,7 +30,7 @@
 
         /* Festive background pattern with emojis */
         body::before {
-            content: "🔔 🎶 🌟 🎺 ✨ 👼 🔔 🎶 🌟 🎺 ✨ 👼 🔔 🎶 🌟 🎺 ✨ 👼";
+            content: "❄️ 🎄 🦌 ⛄ ⭐ ❄️ 🎄 🦌 ⛄ ⭐ ❄️ 🎄 🦌 ⛄ ⭐ ❄️ 🎄 🦌";
             position: fixed;
             top: 0;
             left: 0;
@@ -36,13 +39,13 @@
             text-align: center;
             font-size: 24px;
             background: rgba(255, 255, 255, 0.95);
-            border-bottom: 3px solid #3b82f6;
+            border-bottom: 3px solid #dc2626;
             z-index: 0;
             opacity: 0.9;
         }
 
         body::after {
-            content: "👼 ✨ 🎺 🌟 🎶 🔔 👼 ✨ 🎺 🌟 🎶 🔔 👼 ✨ 🎺 🌟 🎶 🔔";
+            content: "❄️ 🎄 🦌 ⛄ ⭐ ❄️ 🎄 🦌 ⛄ ⭐ ❄️ 🎄 🦌 ⛄ ⭐ ❄️ 🎄 🦌";
             position: fixed;
             bottom: 0;
             left: 0;
@@ -51,7 +54,7 @@
             text-align: center;
             font-size: 24px;
             background: rgba(255, 255, 255, 0.95);
-            border-top: 3px solid #fbbf24;
+            border-top: 3px solid #16a34a;
             z-index: 0;
             opacity: 0.9;
         }
@@ -61,16 +64,16 @@
             margin: 0 auto;
             background: white;
             padding: 20px;
-            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+            box-shadow: 0 8px 30px rgba(220, 38, 38, 0.3);
             border-radius: 20px;
-            border: 5px solid #3b82f6;
+            border: 5px solid #dc2626;
             position: relative;
             z-index: 1;
         }
 
         /* Decorative border pattern */
         .container::before {
-            content: "🌟 🔔 🎶 ✨ 🎺 🌟 🌟 🎺 ✨ 🎶 🔔 🌟";
+            content: "⛄ 🎄 ❄️ 🦌 ⭐ 🎁 ⛄ 🎄 ❄️ 🦌 ⭐ 🎁";
             position: absolute;
             top: -2px;
             left: 0;
@@ -83,7 +86,7 @@
         }
 
         .container::after {
-            content: "🌟 🔔 🎶 ✨ 🎺 🌟 🌟 🎺 ✨ 🎶 🔔 🌟";
+            content: "⛄ 🎄 ❄️ 🦌 ⭐ 🎁 ⛄ 🎄 ❄️ 🦌 ⭐ 🎁";
             position: absolute;
             bottom: -2px;
             left: 0;
@@ -100,7 +103,7 @@
             text-align: center;
             padding: 40px;
             font-size: 1.2em;
-            color: #1d4ed8;
+            color: #991b1b;
         }
 
         .loading::after {
@@ -116,9 +119,9 @@
 
         /* Error message */
         .error-message {
-            background: #eff6ff;
-            border: 2px solid #3b82f6;
-            color: #1e3a8a;
+            background: #fee2e2;
+            border: 2px solid #dc2626;
+            color: #991b1b;
             padding: 20px;
             border-radius: 10px;
             margin: 20px 0;
@@ -132,13 +135,13 @@
             right: 20px;
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
             color: white;
-            border: 3px solid #fbbf24;
+            border: 3px solid #7f1d1d;
             border-radius: 50%;
             cursor: pointer;
             font-size: 28px;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.5);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.5);
             z-index: 1001;
             transition: all 0.3s;
             display: flex;
@@ -148,7 +151,7 @@
 
         .admin-toggle:hover {
             transform: scale(1.15) rotate(90deg);
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.7);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.7);
         }
 
         .admin-panel {
@@ -157,7 +160,7 @@
             bottom: 90px;
             right: 20px;
             background: white;
-            border: 4px solid #3b82f6;
+            border: 4px solid #dc2626;
             border-radius: 15px;
             padding: 20px;
             box-shadow: 0 8px 30px rgba(0,0,0,0.3);
@@ -176,7 +179,7 @@
         }
 
         .admin-panel h3 {
-            color: #1d4ed8;
+            color: #991b1b;
             margin-bottom: 15px;
             font-size: 1.1em;
             text-align: center;
@@ -184,7 +187,7 @@
 
         .admin-panel button {
             width: 100%;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
             color: white;
             border: none;
             padding: 12px;
@@ -198,11 +201,11 @@
 
         .admin-panel button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);
         }
 
         .header-red {
-            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 45%, #2563eb 100%);
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
             color: white;
             text-align: center;
             padding: 25px 20px;
@@ -210,50 +213,50 @@
             font-weight: bold;
             margin: 30px -20px 25px -20px;
             border-radius: 15px;
-            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+            box-shadow: 0 6px 15px rgba(220, 38, 38, 0.4);
             position: relative;
             overflow: hidden;
         }
 
         .header-red::before {
-            content: "🔔";
+            content: "❄️";
             position: absolute;
             left: 30px;
             top: 50%;
             transform: translateY(-50%);
             font-size: 2em;
-            animation: flicker 4s ease-in-out infinite;
+            animation: snowfall 4s ease-in-out infinite;
         }
 
         .header-red::after {
-            content: "🔔";
+            content: "❄️";
             position: absolute;
             right: 30px;
             top: 50%;
             transform: translateY(-50%);
             font-size: 2em;
-            animation: flicker 4s ease-in-out infinite 2s;
+            animation: snowfall 4s ease-in-out infinite 2s;
         }
 
-        @keyframes flicker {
-            0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-            50% { opacity: 0.75; transform: translateY(-50%) scale(1.08); }
+        @keyframes snowfall {
+            0%, 100% { opacity: 1; transform: translateY(-50%) rotate(0deg); }
+            50% { opacity: 0.7; transform: translateY(-40%) rotate(180deg); }
         }
 
         .header-green {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 40%, #fbbf24 100%);
-            color: #1e3a8a;
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white;
             text-align: center;
             padding: 35px 20px;
             margin: 0 -20px 30px -20px;
             position: relative;
             border-radius: 15px;
-            box-shadow: 0 6px 15px rgba(245, 158, 11, 0.4);
+            box-shadow: 0 6px 15px rgba(22, 163, 74, 0.4);
         }
 
         .header-green::before,
         .header-green::after {
-            content: "🎺";
+            content: "🦌";
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
@@ -276,8 +279,8 @@
             top: 10px;
             right: 10px;
             background-color: rgba(255,255,255,0.3);
-            color: #1e3a8a;
-            border: 2px solid #1e3a8a;
+            color: white;
+            border: 2px solid white;
             padding: 6px 15px;
             border-radius: 8px;
             cursor: pointer;
@@ -296,40 +299,141 @@
             transform: scale(1.05);
         }
 
+        /* General Notes Section */
+        .general-notes {
+            background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%);
+            border: 4px solid #eab308;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
+        }
+
+        .general-notes.alert-red {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 4px solid #dc2626;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .general-notes-content {
+            color: #78350f;
+            font-size: 1.05em;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .general-notes.alert-red .general-notes-content {
+            color: #991b1b;
+        }
+
+        .edit-general-notes-btn,
+        .delete-general-notes-btn {
+            position: absolute;
+            top: 10px;
+            background-color: #eab308;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            display: none;
+            transition: all 0.2s;
+        }
+
+        .general-notes.alert-red .edit-general-notes-btn,
+        .general-notes.alert-red .delete-general-notes-btn {
+            background-color: #dc2626;
+        }
+
+        .edit-general-notes-btn {
+            right: 80px;
+        }
+
+        .delete-general-notes-btn {
+            right: 10px;
+            background-color: #dc2626;
+        }
+
+        .admin-mode .edit-general-notes-btn,
+        .admin-mode .delete-general-notes-btn {
+            display: block;
+        }
+
+        .edit-general-notes-btn:hover {
+            background-color: #ca8a04;
+            transform: scale(1.05);
+        }
+
+        .general-notes.alert-red .edit-general-notes-btn:hover {
+            background-color: #b91c1c;
+        }
+
+        .delete-general-notes-btn:hover {
+            background-color: #b91c1c;
+            transform: scale(1.05);
+        }
+
+        .insert-note-btn {
+            background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%);
+            border: 3px dashed #eab308;
+            color: #78350f;
+            padding: 12px 20px;
+            margin: 20px 0;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            display: none;
+            transition: all 0.2s;
+        }
+
+        .admin-mode .insert-note-btn {
+            display: block;
+        }
+
+        .insert-note-btn:hover {
+            background: linear-gradient(135deg, #fde047 0%, #fef9c3 100%);
+            transform: scale(1.02);
+        }
+
         .header-green h1 {
             font-size: 1.8em;
             margin-bottom: 8px;
-            text-shadow: 1px 1px 0 rgba(255,255,255,0.7);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
             letter-spacing: 1px;
         }
 
         .header-green h2 {
             font-size: 1.4em;
             margin-top: 8px;
-            text-shadow: 1px 1px 0 rgba(255,255,255,0.7);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
         .mass-section {
             margin-bottom: 30px;
-            border: 4px solid #60a5fa;
+            border: 4px solid #16a34a;
             position: relative;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
             transition: transform 0.2s;
         }
 
         .mass-section:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.3);
         }
 
         .mass-header {
-            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 50%, #dbeafe 100%);
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
             padding: 25px 20px;
             text-align: center;
             position: relative;
-            border-bottom: 3px solid #fbbf24;
+            border-bottom: 3px solid #16a34a;
         }
 
         .mass-header::before,
@@ -365,7 +469,7 @@
         .delete-mass-btn {
             position: absolute;
             top: 10px;
-            background-color: #2563eb;
+            background-color: #16a34a;
             color: white;
             border: none;
             padding: 6px 12px;
@@ -388,30 +492,30 @@
 
         .delete-mass-btn {
             right: 80px;
-            background-color: #64748b;
+            background-color: #dc2626;
         }
 
         .edit-mass-btn:hover {
-            background-color: #1d4ed8;
+            background-color: #15803d;
             transform: scale(1.05);
         }
 
         .delete-mass-btn:hover {
-            background-color: #475569;
+            background-color: #b91c1c;
             transform: scale(1.05);
         }
 
         .mass-header h3 {
             font-size: 1.4em;
             margin-bottom: 8px;
-            color: #1d4ed8;
+            color: #14532d;
             font-weight: bold;
         }
 
         .mass-header p {
             font-size: 1.15em;
             margin: 5px 0;
-            color: #1e3a8a;
+            color: #166534;
             font-weight: 600;
         }
 
@@ -438,8 +542,8 @@
         }
 
         .announcement-cancelled {
-            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
-            border: 3px solid #64748b;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 3px solid #dc2626;
         }
 
         .announcement-cancelled::before {
@@ -517,18 +621,37 @@
         }
 
         .volunteer-table td {
-            border: 2px solid #93c5fd;
+            border: 2px solid #16a34a;
             padding: 15px 10px;
             font-size: 1em;
         }
 
-        .volunteer-table td.slot-num {
-            width: 50px;
+        .volunteer-table td:first-child {
+            width: 60px;
             text-align: center;
             font-weight: bold;
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-            color: #1d4ed8;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            color: #14532d;
             font-size: 1.2em;
+        }
+
+        .volunteer-table td:nth-child(2),
+        .volunteer-table td:nth-child(4) {
+            width: 35%;
+        }
+
+        .volunteer-table td:nth-child(3),
+        .volunteer-table td:nth-child(5) {
+            width: 60px;
+            text-align: center;
+            font-weight: bold;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            color: #14532d;
+            font-size: 1.2em;
+        }
+
+        .volunteer-table td:last-child {
+            width: 35%;
         }
 
         .volunteer-name {
@@ -541,7 +664,7 @@
         }
 
         .volunteer-name:hover {
-            background-color: #eff6ff;
+            background-color: #dcfce7;
             transform: scale(1.02);
         }
 
@@ -580,12 +703,12 @@
             width: 90%;
             max-width: 500px;
             box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-            border: 5px solid #3b82f6;
+            border: 5px solid #dc2626;
             position: relative;
         }
 
         .modal-content::before {
-            content: "🔔 🌟 🔔";
+            content: "❄️ 🎄 ❄️";
             position: absolute;
             top: -20px;
             left: 50%;
@@ -599,7 +722,7 @@
         .modal-header {
             font-size: 1.5em;
             margin-bottom: 25px;
-            color: #1d4ed8;
+            color: #991b1b;
             font-weight: bold;
             text-align: center;
         }
@@ -612,7 +735,7 @@
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
-            color: #1e3a8a;
+            color: #14532d;
             font-size: 1.05em;
         }
 
@@ -620,7 +743,7 @@
         .form-group textarea {
             width: 100%;
             padding: 12px;
-            border: 3px solid #93c5fd;
+            border: 3px solid #16a34a;
             border-radius: 10px;
             font-size: 1em;
             font-family: 'Georgia', serif;
@@ -635,8 +758,8 @@
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+            border-color: #15803d;
+            box-shadow: 0 0 10px rgba(22, 163, 74, 0.3);
         }
 
         .modal-buttons {
@@ -657,13 +780,13 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
             color: white;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.4);
         }
 
         .btn-secondary {
@@ -677,7 +800,7 @@
         }
 
         .btn-remove {
-            background-color: #64748b;
+            background-color: #dc2626;
             color: white;
             padding: 8px 20px;
             font-size: 0.95em;
@@ -685,7 +808,7 @@
         }
 
         .btn-remove:hover {
-            background-color: #475569;
+            background-color: #b91c1c;
             transform: translateY(-2px);
         }
 
@@ -764,9 +887,11 @@
                 font-size: 0.9em;
             }
 
-            .volunteer-table td.slot-num {
+            .volunteer-table td:first-child,
+            .volunteer-table td:nth-child(3),
+            .volunteer-table td:nth-child(5) {
                 font-size: 1em;
-                width: 28px;
+                width: 40px;
             }
 
             .volunteer-name {
@@ -853,26 +978,6 @@
                 font-size: 0.85em;
             }
         }
-        /* Other Masses that day (listed only, no sign-up) */
-        .other-masses {
-            margin: 10px 0 30px;
-            padding: 15px 20px;
-            border: 2px dashed #f59e0b;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            text-align: center;
-            color: #1d4ed8;
-        }
-
-        .other-masses-title {
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-
-        .other-masses p {
-            margin: 2px 0;
-            font-weight: 600;
-        }
     </style>
 </head>
 <body>
@@ -883,8 +988,8 @@
 
         <div class="header-green">
             <button class="edit-header-btn" onclick="editHeader()">Edit</button>
-            <h1 id="headerTitle">NOEL NIGHT &amp; HOLY DAY MASSES</h1>
-            <h2 id="headerDate" style="display: none;"></h2>
+            <h1 id="headerTitle">CHRISTMAS MASSES</h1>
+            <h2 id="headerDate">DECEMBER 24-25, 2026</h2>
         </div>
 
         <div id="loadingMessage" class="loading">Loading sign-ups</div>
@@ -897,7 +1002,7 @@
 
     <!-- Admin Panel -->
     <div id="adminPanel" class="admin-panel">
-        <h3>⛪ Admin Controls</h3>
+        <h3>🎅 Admin Controls</h3>
         <button onclick="toggleAdminMode()" id="editModeBtn">✏️ Edit Mode</button>
         <button onclick="addNewMass()">+ Add Mass</button>
         <button onclick="refreshData()">🔄 Refresh Data</button>
@@ -907,7 +1012,7 @@
     <!-- Volunteer Sign-up Modal -->
     <div id="volunteerModal" class="modal">
         <div class="modal-content">
-            <div class="modal-header" id="modalTitle">🌟 Sign Up for Position</div>
+            <div class="modal-header" id="modalTitle">❄️ Sign Up for Position</div>
             <form id="volunteerForm">
                 <div class="form-group">
                     <label for="volunteerName">Your Name:</label>
@@ -925,11 +1030,11 @@
     <!-- Edit Mass Modal -->
     <div id="editMassModal" class="modal">
         <div class="modal-content">
-            <div class="modal-header">🔔 Edit Mass Time</div>
+            <div class="modal-header">🎄 Edit Mass Time</div>
             <form id="editMassForm">
                 <div class="form-group">
                     <label for="massDay">Day:</label>
-                    <input type="text" id="massDay" required placeholder="e.g., Tuesday, December 8, 2026">
+                    <input type="text" id="massDay" required placeholder="e.g., Thursday, December 24, 2026">
                 </div>
                 <div class="form-group">
                     <label for="massTime">Time:</label>
@@ -954,11 +1059,11 @@
             <form id="editHeaderForm">
                 <div class="form-group">
                     <label for="headerTitleInput">Title:</label>
-                    <input type="text" id="headerTitleInput" required placeholder="e.g., NOEL NIGHT &amp; HOLY DAY MASSES">
+                    <input type="text" id="headerTitleInput" required placeholder="e.g., CHRISTMAS MASSES">
                 </div>
                 <div class="form-group">
-                    <label for="headerDateInput">Date (optional):</label>
-                    <input type="text" id="headerDateInput" placeholder="Leave blank to hide the date line">
+                    <label for="headerDateInput">Date:</label>
+                    <input type="text" id="headerDateInput" required placeholder="e.g., DECEMBER 24-25, 2026">
                 </div>
                 <div class="modal-buttons">
                     <button type="button" class="btn btn-secondary" onclick="closeModal('editHeaderModal')">Cancel</button>
@@ -991,18 +1096,46 @@
         </div>
     </div>
 
+    <!-- Edit General Notes Modal -->
+    <div id="editGeneralNotesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">📌 Edit Note</div>
+            <form id="editGeneralNotesForm">
+                <div class="form-group">
+                    <label for="generalNotesInput">Note Content:</label>
+                    <textarea id="generalNotesInput" placeholder="Add information, announcements, or instructions&#10;&#10;Example:&#10;📍 Parking available in the north lot&#10;⏰ Please arrive 15 minutes early&#10;📞 Contact office: (555) 123-4567&#10;&#10;Press Enter to create line breaks" style="min-height: 150px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Note Color:</label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="noteColor" value="yellow" checked style="width: auto; margin-right: 8px;">
+                            <span style="background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%); border: 3px solid #eab308; padding: 8px 15px; border-radius: 8px; font-weight: 600;">📌 Yellow (Info)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="noteColor" value="red" style="width: auto; margin-right: 8px;">
+                            <span style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border: 3px solid #dc2626; padding: 8px 15px; border-radius: 8px; font-weight: 600;">⚠️ Red (Alert)</span>
+                        </label>
+                    </div>
+                </div>
+                <p style="font-size: 0.9em; color: #6b7280; margin-top: 10px;">
+                    💡 Tip: Use yellow for general info, red for important alerts or cancellations
+                </p>
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editGeneralNotesModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="admin-auth.js"></script>
     <script>
         // ============================================
-        // CONFIGURATION
-        // Noel Night shares the ADVENT Google Sheet. That sheet holds both the Advent
-        // Masses and the Noel Night Masses; this page only shows (and only changes)
-        // Masses whose id starts with "noel-". Advent Masses are left untouched.
+        // CONFIGURATION - REPLACE THIS URL WITH YOUR GOOGLE SHEETS WEB APP URL
         // ============================================
-        const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxPEel3vUbSPTGLLvEeNWg18rbzRTYrv2q0irKGzApe09RlqTPwvbWhkKAK50QOxxkDSA/exec';
-        const NOEL_PREFIX = 'noel-';
-        const isNoelMass = mass => String(mass.id).startsWith(NOEL_PREFIX);
-
+        const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzmN-Myw9I0Ik8qb1L_kw9_aeb8CKwNUk0ykmjBnmVamdClRCiIPYqsrp8IhV27jOm8/exec';
+        
         // ============================================
         // Global variables
         // ============================================
@@ -1011,53 +1144,45 @@
         let currentRow = 0;
         let currentEditingMassId = '';
         let currentEditingAnnouncementMassId = '';
+        let currentEditingNoteId = '';
         let adminModeActive = false;
-        const SLOTS_PER_MASS = 6;  // sign-up slots per Mass
-        const SLOT_ROWS = 3;       // 2 across: 1-3 down the left, 4-6 down the right
         let allData = null;
-        let sheetLoaded = false;   // true once the sheet has loaded at least once
-        let seeding = false;
 
-        // Default Noel Night masses (added to the Advent sheet the first time this page loads)
-        const NOEL_NOTE = 'Noel Night · Free-will donation (not a collection)';
-        const HOLY_DAY_NOTE = 'Holy Day of Obligation · Will have collection';
+        // Default masses
+        const EVE = 'Thursday, December 24, 2026';
+        const DAY = 'Friday, December 25, 2026';
         const defaultMasses = [
-            { id: 'noel-dec4-7pm',    day: 'Friday, December 4, 2026',  time: '7:00 pm',  note: NOEL_NOTE,     announcement: '' },
-            { id: 'noel-dec8-630am',  day: 'Tuesday, December 8, 2026', time: '6:30 am',  note: HOLY_DAY_NOTE, announcement: '' },
-            { id: 'noel-dec8-830am',  day: 'Tuesday, December 8, 2026', time: '8:30 am',  note: HOLY_DAY_NOTE, announcement: '' },
-            { id: 'noel-dec8-1215pm', day: 'Tuesday, December 8, 2026', time: '12:15 pm', note: HOLY_DAY_NOTE, announcement: '' },
-            { id: 'noel-dec8-5pm',    day: 'Tuesday, December 8, 2026', time: '5:00 pm',  note: HOLY_DAY_NOTE, announcement: '' }
-        ];
-        const defaultHeader = { title: 'NOEL NIGHT & HOLY DAY MASSES', date: '' };  // dates are on each Mass card
-        const copyDefaultMasses = () => JSON.parse(JSON.stringify(defaultMasses));
-
-        // Masses listed for information only (no sign-up spots).
-        // Each note appears right after the Mass named in "after" (or at the bottom if that Mass is gone).
-        const listedOnlyMasses = [
-            { after: 'noel-dec8-830am', day: 'Tuesday, December 8', time: '10:15 am', name: 'Student Body Mass' },
-            { after: 'noel-dec8-5pm',   day: 'Tuesday, December 8', time: '7:00 pm',  name: 'Spanish Mass' }
+            { id: 'xmas26-eve-4pm',        day: EVE, time: '4:00 pm',  note: 'Christmas Eve Mass in the church with the Youth Choir', announcement: '' },
+            { id: 'xmas26-eve-415pm-hall', day: EVE, time: '4:15 pm',  note: 'Christmas Eve Mass at the Hall', announcement: '' },
+            { id: 'xmas26-eve-415pm-flag', day: EVE, time: '4:15 pm',  note: 'Christmas Eve Mass at the parish school flagpole', announcement: '' },
+            { id: 'xmas26-eve-630pm',      day: EVE, time: '6:30 pm',  note: 'Christmas Eve Mass in the church', announcement: '' },
+            { id: 'xmas26-eve-1159pm',     day: EVE, time: '11:59 pm', note: 'Midnight Mass in the church', announcement: '' },
+            { id: 'xmas26-day-630am',      day: DAY, time: '6:30 am',  note: 'Christmas Mass in the church', announcement: '' },
+            { id: 'xmas26-day-8am',        day: DAY, time: '8:00 am',  note: 'Christmas Mass in the church', announcement: '' },
+            { id: 'xmas26-day-945am',      day: DAY, time: '9:45 am',  note: 'Christmas Mass in the church', announcement: '' },
+            { id: 'xmas26-day-1130am',     day: DAY, time: '11:30 am', note: 'Christmas Mass in the church', announcement: '' }
         ];
 
-        function listedOnlyNote(item) {
-            const note = document.createElement('div');
-            note.className = 'other-masses';
-            note.innerHTML = `
-                <p>${item.time} ${item.name}</p>
-            `;
-            return note;
-        }
+        // Notes shown between Masses (no sign-ups).
+        // position: 0 = before first mass, 1 = after first mass, etc.
+        const defaultNotes = [
+            { id: 'xmas26-note-prelude', content: '11:15 pm Christmas Prelude Music in the church with the Adult Choir', position: 4 },
+            { id: 'xmas26-note-spanish', content: '1:15 pm Misa de Navidad en Español in the church', position: 9 }
+        ];
+        const copyDefaults = list => JSON.parse(JSON.stringify(list));
 
         // ============================================
         // Google Sheets API Functions
         // ============================================
-
+        
         async function fetchDataFromSheets() {
             try {
                 const response = await fetch(GOOGLE_SHEETS_URL);
                 if (!response.ok) {
                     throw new Error('Failed to fetch data from Google Sheets');
                 }
-                return await response.json();
+                const data = await response.json();
+                return data;
             } catch (error) {
                 console.error('Error fetching data:', error);
                 showError('Unable to load data. Please check your internet connection and try again.');
@@ -1067,7 +1192,7 @@
 
         async function saveDataToSheets(data) {
             try {
-                await fetch(GOOGLE_SHEETS_URL, {
+                const response = await fetch(GOOGLE_SHEETS_URL, {
                     method: 'POST',
                     mode: 'no-cors',
                     headers: {
@@ -1075,7 +1200,7 @@
                     },
                     body: JSON.stringify(data)
                 });
-
+                
                 await new Promise(resolve => setTimeout(resolve, 1000));
                 return true;
             } catch (error) {
@@ -1088,7 +1213,7 @@
         // ============================================
         // UI Helper Functions
         // ============================================
-
+        
         function showError(message) {
             const errorDiv = document.getElementById('errorMessage');
             errorDiv.textContent = message;
@@ -1112,44 +1237,34 @@
         // ============================================
         // Data Management Functions
         // ============================================
-
+        
         async function loadAllData() {
-            // Only show "Loading" the first time; background refreshes update in place.
-            if (!allData) showLoading();
+            showLoading();
             hideError();
-
+            
             const data = await fetchDataFromSheets();
-
+            
             if (data) {
                 allData = data;
-                if (!Array.isArray(allData.masses)) allData.masses = [];
-                if (!allData.volunteers) allData.volunteers = {};
-                sheetLoaded = true;
-            } else if (!allData) {
-                // Sheet unreachable: show the schedule, but saving stays blocked (see saveAllData)
-                allData = { masses: copyDefaultMasses(), volunteers: {} };
-            }
-
-            displayHeader();
-            displayMasses();
-            hideLoading();
-
-            // First time this page runs: add the Noel Night masses to the shared sheet
-            if (sheetLoaded && !seeding && !allData.masses.some(isNoelMass)) {
-                seeding = true;
-                allData.masses.push(...copyDefaultMasses());
-                await saveAllData();
-                seeding = false;
+                displayHeader();
+                displayGeneralNotes();
+                displayMasses();
+                hideLoading();
+            } else {
+                allData = {
+                    masses: copyDefaults(defaultMasses),
+                    volunteers: {},
+                    header: { title: 'CHRISTMAS MASSES', date: 'DECEMBER 24-25, 2026' },
+                    notes: copyDefaults(defaultNotes)
+                };
+                displayHeader();
+                displayGeneralNotes();
+                displayMasses();
+                hideLoading();
             }
         }
 
         async function saveAllData() {
-            // Never save unless the real sheet loaded: saving a blank copy would
-            // overwrite the Advent sign-ups that share this sheet.
-            if (!sheetLoaded) {
-                showError('Unable to save right now because the sign-up sheet did not load. Please refresh the page and try again.');
-                return;
-            }
             const success = await saveDataToSheets(allData);
             if (success) {
                 await loadAllData();
@@ -1165,50 +1280,63 @@
         // ============================================
         // Display Functions
         // ============================================
-
+        
         function displayHeader() {
-            // Noel Night keeps its own header so it never changes the Advent page's header
-            const header = (allData && allData.noelHeader) || defaultHeader;
-            document.getElementById('headerTitle').textContent = header.title;
-            const dateLine = document.getElementById('headerDate');
-            dateLine.textContent = header.date || '';
-            dateLine.style.display = header.date ? '' : 'none';
+            if (!allData || !allData.header) return;
+            document.getElementById('headerTitle').textContent = allData.header.title;
+            document.getElementById('headerDate').textContent = allData.header.date;
         }
 
-        function noelMasses() {
-            return allData && Array.isArray(allData.masses) ? allData.masses.filter(isNoelMass) : [];
+        function displayGeneralNotes() {
+            // Now handled by displayMassesAndNotes - this is just for backwards compatibility
+            return;
         }
 
-        function displayMasses() {
+        function displayMassesAndNotes() {
             if (!allData || !allData.masses) return;
-
+            
             const container = document.getElementById('massesContainer');
             container.innerHTML = '';
 
-            // Noel emoji pairs (cycles); confession/penance cards get praying hands
+            // Initialize notes array if it doesn't exist
+            if (!allData.notes) {
+                allData.notes = [];
+            }
+
+            // Array of different winter/Christmas emoji pairs
             const emojiPairs = [
-                ['🔔', '🔔'],  // bells
-                ['🌟', '🌟'],  // star
-                ['🎶', '🎶'],  // carols
-                ['🎺', '🎺'],  // trumpet
-                ['👼', '👼'],  // angel
-                ['✨', '✨']   // sparkle
+                ['⛄', '⛄'],  // snowmen
+                ['🦌', '🦌'],  // reindeer
+                ['❄️', '❄️'],  // snowflakes
+                ['⭐', '⭐'],  // stars
+                ['🎄', '🎄'],  // trees
+                ['🎁', '🎁'],  // gifts
+                ['🕯️', '🕯️'],  // candles
+                ['🔔', '🔔']   // bells
             ];
 
-            const masses = noelMasses();
-            masses.forEach((mass, index) => {
-                const massDiv = document.createElement('div');
-                massDiv.className = 'mass-section';
+            // Insert note button at position 0 (before first mass)
+            const insertBtn0 = document.createElement('button');
+            insertBtn0.className = 'insert-note-btn';
+            insertBtn0.textContent = '+ Insert Note Here';
+            insertBtn0.onclick = () => insertNoteAt(0);
+            container.appendChild(insertBtn0);
 
-                const isConfession = /penance|confession|reconciliation/i.test((mass.note || '') + ' ' + (mass.time || ''));
-                const emoji = isConfession ? ['🙏', '🙏'] : emojiPairs[index % emojiPairs.length];
+            // Display notes at position 0
+            allData.notes.filter(n => n.position === 0).forEach(note => {
+                container.appendChild(createNoteElement(note));
+            });
 
+            // Display each mass with notes after it
+            allData.masses.forEach((mass, index) => {
+                const emoji = emojiPairs[index % emojiPairs.length];
+                
                 // Check if mass is cancelled
                 const isCancelled = mass.announcement && (
-                    mass.announcement.toLowerCase().includes('cancel') ||
+                    mass.announcement.toLowerCase().includes('cancel') || 
                     mass.isCancelled === true
                 );
-
+                
                 // Build announcement HTML if exists
                 let announcementHTML = '';
                 if (mass.announcement) {
@@ -1219,34 +1347,55 @@
                         </div>
                     `;
                 }
-
+                
                 // Build volunteer table HTML only if not cancelled
                 let volunteerTableHTML = '';
                 if (!isCancelled) {
-                    let rowsHTML = '';
-                    for (let r = 1; r <= SLOT_ROWS; r++) {
-                        rowsHTML += '<tr>';
-                        for (let c = 0; c < SLOTS_PER_MASS / SLOT_ROWS; c++) {
-                            const n = c * SLOT_ROWS + r;
-                            rowsHTML += `
-                                <td class="slot-num">${n}</td>
-                                <td class="volunteer-name" onclick="openVolunteerModal('${mass.id}', ${n}, 0)">
-                                    <span class="slot-content" id="${mass.id}-${n}-0"></span>
-                                </td>`;
-                        }
-                        rowsHTML += '</tr>';
-                    }
-                    volunteerTableHTML = `<table class="volunteer-table">${rowsHTML}</table>`;
+                    volunteerTableHTML = `
+                        <table class="volunteer-table">
+                            <tr>
+                                <td>1</td>
+                                <td class="volunteer-name" onclick="openVolunteerModal('${mass.id}', 1, 0)">
+                                    <span class="slot-content" id="${mass.id}-1-0"></span>
+                                </td>
+                                <td>3</td>
+                                <td class="volunteer-name" onclick="openVolunteerModal('${mass.id}', 3, 0)">
+                                    <span class="slot-content" id="${mass.id}-3-0"></span>
+                                </td>
+                                <td>5</td>
+                                <td class="volunteer-name" onclick="openVolunteerModal('${mass.id}', 5, 0)">
+                                    <span class="slot-content" id="${mass.id}-5-0"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="volunteer-name" onclick="openVolunteerModal('${mass.id}', 2, 0)">
+                                    <span class="slot-content" id="${mass.id}-2-0"></span>
+                                </td>
+                                <td>4</td>
+                                <td class="volunteer-name" onclick="openVolunteerModal('${mass.id}', 4, 0)">
+                                    <span class="slot-content" id="${mass.id}-4-0"></span>
+                                </td>
+                                <td>6</td>
+                                <td class="volunteer-name" onclick="openVolunteerModal('${mass.id}', 6, 0)">
+                                    <span class="slot-content" id="${mass.id}-6-0"></span>
+                                </td>
+                            </tr>
+                        </table>
+                    `;
                 }
-
+                
                 // Add reorder buttons (only in admin mode)
                 const reorderButtons = `
                     <button class="reorder-btn reorder-up" onclick="moveMassUp(${index})" ${index === 0 ? 'disabled' : ''}>↑</button>
-                    <button class="reorder-btn reorder-down" onclick="moveMassDown(${index})" ${index === masses.length - 1 ? 'disabled' : ''}>↓</button>
+                    <button class="reorder-btn reorder-down" onclick="moveMassDown(${index})" ${index === allData.masses.length - 1 ? 'disabled' : ''}>↓</button>
                 `;
-
+                
+                const massDiv = document.createElement('div');
+                massDiv.className = 'mass-section';
+                massDiv.id = `mass-${index}`;
                 massDiv.innerHTML = `
-                    <div class="mass-header">
+                    <div class="mass-header" data-emoji-left="${emoji[0]}" data-emoji-right="${emoji[1]}">
                         <style>
                             #mass-${index} .mass-header::before { content: "${emoji[0]}"; }
                             #mass-${index} .mass-header::after { content: "${emoji[1]}"; }
@@ -1257,39 +1406,57 @@
                         <button class="edit-announcement-btn" onclick="editAnnouncement('${mass.id}')" style="top: 50px; right: 10px;">📢 Note</button>
                         <h3>${mass.day}</h3>
                         <p><strong>${mass.time}</strong></p>
-                        ${(mass.note || '').split(/\s*·\s*/).filter(Boolean).map(line => `<p>${line}</p>`).join('')}
+                        ${mass.note ? `<p>${mass.note}</p>` : ''}
                     </div>
                     ${announcementHTML}
                     ${volunteerTableHTML}
                 `;
-                massDiv.id = `mass-${index}`;
                 container.appendChild(massDiv);
 
-                // Listed-only Masses that come right after this one
-                listedOnlyMasses
-                    .filter(item => item.after === mass.id)
-                    .forEach(item => container.appendChild(listedOnlyNote(item)));
-            });
+                // Insert note button at position after this mass
+                const position = index + 1;
+                const insertBtn = document.createElement('button');
+                insertBtn.className = 'insert-note-btn';
+                insertBtn.textContent = '+ Insert Note Here';
+                insertBtn.onclick = () => insertNoteAt(position);
+                container.appendChild(insertBtn);
 
-            // Any listed-only Mass whose "after" Mass isn't on the page goes at the bottom
-            const shownIds = masses.map(m => m.id);
-            listedOnlyMasses
-                .filter(item => !shownIds.includes(item.after))
-                .forEach(item => container.appendChild(listedOnlyNote(item)));
+                // Display notes at this position
+                allData.notes.filter(n => n.position === position).forEach(note => {
+                    container.appendChild(createNoteElement(note));
+                });
+            });
 
             displayVolunteers();
         }
 
+        function createNoteElement(note) {
+            const noteDiv = document.createElement('div');
+            const colorClass = note.color === 'red' ? 'alert-red' : '';
+            noteDiv.className = `general-notes ${colorClass}`;
+            noteDiv.innerHTML = `
+                <button class="edit-general-notes-btn" onclick="editNote('${note.id}')">Edit</button>
+                <button class="delete-general-notes-btn" onclick="deleteNote('${note.id}')">Delete</button>
+                <div class="general-notes-content">${note.content}</div>
+            `;
+            return noteDiv;
+        }
+
+        function displayMasses() {
+            // Now handled by displayMassesAndNotes which interleaves notes
+            displayMassesAndNotes();
+        }
+
         function displayVolunteers() {
             if (!allData || !allData.volunteers) return;
-
+            
             const slots = document.querySelectorAll('.slot-content');
-
+            
             slots.forEach(slot => {
                 const id = slot.id;
                 const name = allData.volunteers[id];
                 const parent = slot.parentElement;
-
+                
                 if (name) {
                     slot.textContent = name;
                     parent.classList.add('filled');
@@ -1304,7 +1471,7 @@
         // ============================================
         // Admin Functions
         // ============================================
-
+        
         async function toggleAdminPanel() {
             const panel = document.getElementById('adminPanel');
             if (!panel.classList.contains('show') && !(await requireAdmin('🔒 Enter admin password:'))) return;
@@ -1315,7 +1482,7 @@
             if (!adminModeActive && !(await requireAdmin('🔒 Enter admin password to enable edit mode:'))) return;
             adminModeActive = !adminModeActive;
             const btn = document.getElementById('editModeBtn');
-
+            
             if (adminModeActive) {
                 document.body.classList.add('admin-mode');
                 btn.textContent = '✓ Exit Edit Mode';
@@ -1328,8 +1495,9 @@
         }
 
         async function addNewMass() {
+            const newId = 'mass' + Date.now();
             allData.masses.push({
-                id: NOEL_PREFIX + Date.now(),
+                id: newId,
                 day: 'New Day',
                 time: '12:00 pm',
                 note: '',
@@ -1342,7 +1510,7 @@
         function editMass(massId) {
             currentEditingMassId = massId;
             const mass = allData.masses.find(m => m.id === massId);
-
+            
             if (mass) {
                 document.getElementById('massDay').value = mass.day;
                 document.getElementById('massTime').value = mass.time;
@@ -1353,9 +1521,9 @@
 
         document.getElementById('editMassForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-
+            
             const massIndex = allData.masses.findIndex(m => m.id === currentEditingMassId);
-
+            
             if (massIndex !== -1) {
                 allData.masses[massIndex].day = document.getElementById('massDay').value;
                 allData.masses[massIndex].time = document.getElementById('massTime').value;
@@ -1365,66 +1533,137 @@
             }
         });
 
-        function removeMassAndSignups(massId) {
-            allData.masses = allData.masses.filter(m => m.id !== massId);
-            Object.keys(allData.volunteers).forEach(key => {
-                if (key.startsWith(massId + '-')) {
-                    delete allData.volunteers[key];
-                }
-            });
-        }
-
         async function deleteMass(massId) {
             if (confirm('Are you sure you want to delete this mass time? All volunteer sign-ups for this mass will also be deleted.')) {
-                removeMassAndSignups(massId);
+                allData.masses = allData.masses.filter(m => m.id !== massId);
+                
+                Object.keys(allData.volunteers).forEach(key => {
+                    if (key.startsWith(massId + '-')) {
+                        delete allData.volunteers[key];
+                    }
+                });
+                
                 await saveAllData();
             }
         }
 
-        // Reorder among the Noel masses only (Advent masses keep their places)
-        async function moveNoelMass(index, direction) {
-            const masses = noelMasses();
-            const other = masses[index + direction];
-            if (!other) return;
-            const a = allData.masses.indexOf(masses[index]);
-            const b = allData.masses.indexOf(other);
-            [allData.masses[a], allData.masses[b]] = [allData.masses[b], allData.masses[a]];
-            await saveAllData();
-        }
-
         async function moveMassUp(index) {
-            await moveNoelMass(index, -1);
+            if (index > 0) {
+                // Swap with previous item
+                const temp = allData.masses[index];
+                allData.masses[index] = allData.masses[index - 1];
+                allData.masses[index - 1] = temp;
+                await saveAllData();
+            }
         }
 
         async function moveMassDown(index) {
-            await moveNoelMass(index, 1);
+            if (index < allData.masses.length - 1) {
+                // Swap with next item
+                const temp = allData.masses[index];
+                allData.masses[index] = allData.masses[index + 1];
+                allData.masses[index + 1] = temp;
+                await saveAllData();
+            }
         }
 
         function editHeader() {
-            const header = allData.noelHeader || defaultHeader;
-            document.getElementById('headerTitleInput').value = header.title;
-            document.getElementById('headerDateInput').value = header.date || '';
+            document.getElementById('headerTitleInput').value = allData.header.title;
+            document.getElementById('headerDateInput').value = allData.header.date;
             document.getElementById('editHeaderModal').style.display = 'block';
         }
 
         document.getElementById('editHeaderForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            allData.noelHeader = {
+            allData.header = {
                 title: document.getElementById('headerTitleInput').value,
-                date: document.getElementById('headerDateInput').value.trim()
+                date: document.getElementById('headerDateInput').value
             };
             await saveAllData();
             closeModal('editHeaderModal');
         });
 
+        function insertNoteAt(position) {
+            currentEditingNoteId = 'note' + Date.now();
+            document.getElementById('generalNotesInput').value = '';
+            
+            // Reset color to yellow
+            const colorRadios = document.querySelectorAll('input[name="noteColor"]');
+            colorRadios.forEach(radio => {
+                radio.checked = radio.value === 'yellow';
+            });
+            
+            document.getElementById('editGeneralNotesModal').setAttribute('data-position', position);
+            document.getElementById('editGeneralNotesModal').style.display = 'block';
+        }
+
+        function editNote(noteId) {
+            currentEditingNoteId = noteId;
+            const note = allData.notes.find(n => n.id === noteId);
+            if (note) {
+                document.getElementById('generalNotesInput').value = note.content;
+                document.getElementById('editGeneralNotesModal').setAttribute('data-position', note.position);
+                
+                // Set color radio button
+                const colorRadios = document.querySelectorAll('input[name="noteColor"]');
+                colorRadios.forEach(radio => {
+                    radio.checked = radio.value === (note.color || 'yellow');
+                });
+                
+                document.getElementById('editGeneralNotesModal').style.display = 'block';
+            }
+        }
+
+        function deleteNote(noteId) {
+            if (confirm('Are you sure you want to delete this note?')) {
+                allData.notes = allData.notes.filter(n => n.id !== noteId);
+                saveAllData();
+            }
+        }
+
+        document.getElementById('editGeneralNotesForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const content = document.getElementById('generalNotesInput').value.trim();
+            if (!content) {
+                closeModal('editGeneralNotesModal');
+                return;
+            }
+
+            const position = parseInt(document.getElementById('editGeneralNotesModal').getAttribute('data-position'));
+            
+            // Get selected color
+            const selectedColor = document.querySelector('input[name="noteColor"]:checked').value;
+            
+            // Check if editing existing note
+            const existingNoteIndex = allData.notes.findIndex(n => n.id === currentEditingNoteId);
+            
+            if (existingNoteIndex >= 0) {
+                // Update existing note
+                allData.notes[existingNoteIndex].content = content;
+                allData.notes[existingNoteIndex].position = position;
+                allData.notes[existingNoteIndex].color = selectedColor;
+            } else {
+                // Create new note
+                allData.notes.push({
+                    id: currentEditingNoteId,
+                    content: content,
+                    position: position,
+                    color: selectedColor
+                });
+            }
+            
+            await saveAllData();
+            closeModal('editGeneralNotesModal');
+        });
+
         function editAnnouncement(massId) {
             currentEditingAnnouncementMassId = massId;
             const mass = allData.masses.find(m => m.id === massId);
-
+            
             if (mass) {
                 document.getElementById('announcementText').value = mass.announcement || '';
                 // Check cancelled checkbox based on flag or text content
-                const isCancelled = mass.isCancelled === true ||
+                const isCancelled = mass.isCancelled === true || 
                     (mass.announcement && mass.announcement.toLowerCase().includes('cancel'));
                 document.getElementById('isCancelled').checked = isCancelled;
                 document.getElementById('editAnnouncementModal').style.display = 'block';
@@ -1433,18 +1672,18 @@
 
         document.getElementById('editAnnouncementForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-
+            
             const massIndex = allData.masses.findIndex(m => m.id === currentEditingAnnouncementMassId);
-
+            
             if (massIndex !== -1) {
                 let announcement = document.getElementById('announcementText').value.trim();
                 const isCancelled = document.getElementById('isCancelled').checked;
-
+                
                 // Add cancelled prefix if checkbox is checked and not already there
                 if (isCancelled && announcement && !announcement.toLowerCase().includes('cancel')) {
                     announcement = '❌ CANCELLED: ' + announcement;
                 }
-
+                
                 allData.masses[massIndex].announcement = announcement;
                 allData.masses[massIndex].isCancelled = isCancelled;
                 await saveAllData();
@@ -1453,13 +1692,16 @@
         });
 
         async function clearAllData() {
-            if (confirm('⚠️ Are you sure you want to clear ALL Noel Night data? Advent Masses are not affected. This cannot be undone!')) {
-                if (confirm('Really? This will delete all Noel Night masses and volunteer sign-ups!')) {
-                    noelMasses().forEach(mass => removeMassAndSignups(mass.id));
-                    allData.masses.push(...copyDefaultMasses());
-                    delete allData.noelHeader;
+            if (confirm('⚠️ Are you sure you want to clear ALL data? This cannot be undone!')) {
+                if (confirm('Really? This will delete all masses and volunteer sign-ups!')) {
+                    allData = {
+                        masses: copyDefaults(defaultMasses),
+                        volunteers: {},
+                        header: { title: 'CHRISTMAS MASSES', date: 'DECEMBER 24-25, 2026' },
+                        notes: copyDefaults(defaultNotes)
+                    };
                     await saveAllData();
-                    alert('✅ All Noel Night data cleared!');
+                    alert('✅ All data cleared!');
                     toggleAdminPanel();
                 }
             }
@@ -1468,21 +1710,21 @@
         // ============================================
         // Volunteer Functions
         // ============================================
-
+        
         function openVolunteerModal(mass, position, row) {
             currentMass = mass;
             currentPosition = position;
             currentRow = row;
-
+            
             const slotId = `${mass}-${position}-${row}`;
             const existingName = allData.volunteers[slotId];
-
+            
             const modal = document.getElementById('volunteerModal');
             const nameInput = document.getElementById('volunteerName');
             const removeContainer = document.getElementById('removeButtonContainer');
-
-            document.getElementById('modalTitle').textContent = `🌟 Sign Up for Position ${position}`;
-
+            
+            document.getElementById('modalTitle').textContent = `❄️ Sign Up for Position ${position}`;
+            
             if (existingName) {
                 nameInput.value = existingName;
                 removeContainer.innerHTML = `
@@ -1494,20 +1736,20 @@
                 nameInput.value = '';
                 removeContainer.innerHTML = '';
             }
-
+            
             modal.style.display = 'block';
             nameInput.focus();
         }
 
         document.getElementById('volunteerForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-
+            
             const name = document.getElementById('volunteerName').value.trim();
             if (!name) return;
-
+            
             const slotId = `${currentMass}-${currentPosition}-${currentRow}`;
             allData.volunteers[slotId] = name;
-
+            
             await saveAllData();
             closeModal('volunteerModal');
         });
@@ -1516,7 +1758,7 @@
             if (confirm('Are you sure you want to remove this sign-up?')) {
                 const slotId = `${currentMass}-${currentPosition}-${currentRow}`;
                 delete allData.volunteers[slotId];
-
+                
                 await saveAllData();
                 closeModal('volunteerModal');
             }
@@ -1525,7 +1767,7 @@
         // ============================================
         // Modal Functions
         // ============================================
-
+        
         function closeModal(modalId) {
             document.getElementById(modalId).style.display = 'none';
         }
@@ -1542,7 +1784,7 @@
         // ============================================
         // Initialize
         // ============================================
-
+        
         loadAllData();
         setInterval(loadAllData, 100000);
     </script>

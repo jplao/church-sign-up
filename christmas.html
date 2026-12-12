@@ -989,7 +989,7 @@
         <div class="header-green">
             <button class="edit-header-btn" onclick="editHeader()">Edit</button>
             <h1 id="headerTitle">CHRISTMAS MASSES</h1>
-            <h2 id="headerDate">DECEMBER 24-25, 2025</h2>
+            <h2 id="headerDate">DECEMBER 24-25, 2026</h2>
         </div>
 
         <div id="loadingMessage" class="loading">Loading sign-ups</div>
@@ -1034,7 +1034,7 @@
             <form id="editMassForm">
                 <div class="form-group">
                     <label for="massDay">Day:</label>
-                    <input type="text" id="massDay" required placeholder="e.g., Tuesday, December 24, 2025">
+                    <input type="text" id="massDay" required placeholder="e.g., Thursday, December 24, 2026">
                 </div>
                 <div class="form-group">
                     <label for="massTime">Time:</label>
@@ -1063,7 +1063,7 @@
                 </div>
                 <div class="form-group">
                     <label for="headerDateInput">Date:</label>
-                    <input type="text" id="headerDateInput" required placeholder="e.g., DECEMBER 24-25, 2025">
+                    <input type="text" id="headerDateInput" required placeholder="e.g., DECEMBER 24-25, 2026">
                 </div>
                 <div class="modal-buttons">
                     <button type="button" class="btn btn-secondary" onclick="closeModal('editHeaderModal')">Cancel</button>
@@ -1149,18 +1149,27 @@
         let allData = null;
 
         // Default masses
+        const EVE = 'Thursday, December 24, 2026';
+        const DAY = 'Friday, December 25, 2026';
         const defaultMasses = [
-            { id: 'xmas-eve-4pm', day: 'Tuesday, December 24, 2025', time: '4:00 pm', note: 'Christmas Eve - Family Mass', announcement: '' },
-            { id: 'xmas-eve-7pm', day: 'Tuesday, December 24, 2025', time: '7:00 pm', note: 'Christmas Eve', announcement: '' },
-            { id: 'xmas-eve-midnight', day: 'Tuesday, December 24, 2025', time: 'Midnight', note: 'Christmas Eve - Midnight Mass', announcement: '' },
-            { id: 'xmas-day-9am', day: 'Wednesday, December 25, 2025', time: '9:00 am', note: 'Christmas Day', announcement: '' },
-            { id: 'xmas-day-11am', day: 'Wednesday, December 25, 2025', time: '11:00 am', note: 'Christmas Day', announcement: '' }
+            { id: 'xmas26-eve-4pm',        day: EVE, time: '4:00 pm',  note: 'Christmas Eve Mass in the church with the Youth Choir', announcement: '' },
+            { id: 'xmas26-eve-415pm-hall', day: EVE, time: '4:15 pm',  note: 'Christmas Eve Mass at the Hall', announcement: '' },
+            { id: 'xmas26-eve-415pm-flag', day: EVE, time: '4:15 pm',  note: 'Christmas Eve Mass at the parish school flagpole', announcement: '' },
+            { id: 'xmas26-eve-630pm',      day: EVE, time: '6:30 pm',  note: 'Christmas Eve Mass in the church', announcement: '' },
+            { id: 'xmas26-eve-1159pm',     day: EVE, time: '11:59 pm', note: 'Midnight Mass in the church', announcement: '' },
+            { id: 'xmas26-day-630am',      day: DAY, time: '6:30 am',  note: 'Christmas Mass in the church', announcement: '' },
+            { id: 'xmas26-day-8am',        day: DAY, time: '8:00 am',  note: 'Christmas Mass in the church', announcement: '' },
+            { id: 'xmas26-day-945am',      day: DAY, time: '9:45 am',  note: 'Christmas Mass in the church', announcement: '' },
+            { id: 'xmas26-day-1130am',     day: DAY, time: '11:30 am', note: 'Christmas Mass in the church', announcement: '' }
         ];
 
+        // Notes shown between Masses (no sign-ups).
+        // position: 0 = before first mass, 1 = after first mass, etc.
         const defaultNotes = [
-            // { id: 'note1', content: 'Example note', position: 0 }
-            // position: 0 = before first mass, 1 = after first mass, etc.
+            { id: 'xmas26-note-prelude', content: '11:15 pm Christmas Prelude Music in the church with the Adult Choir', position: 4 },
+            { id: 'xmas26-note-spanish', content: '1:15 pm Misa de Navidad en Español in the church', position: 9 }
         ];
+        const copyDefaults = list => JSON.parse(JSON.stringify(list));
 
         // ============================================
         // Google Sheets API Functions
@@ -1243,10 +1252,10 @@
                 hideLoading();
             } else {
                 allData = {
-                    masses: defaultMasses,
+                    masses: copyDefaults(defaultMasses),
                     volunteers: {},
-                    header: { title: 'CHRISTMAS MASSES', date: 'DECEMBER 24-25, 2025' },
-                    notes: defaultNotes
+                    header: { title: 'CHRISTMAS MASSES', date: 'DECEMBER 24-25, 2026' },
+                    notes: copyDefaults(defaultNotes)
                 };
                 displayHeader();
                 displayGeneralNotes();
@@ -1686,10 +1695,10 @@
             if (confirm('⚠️ Are you sure you want to clear ALL data? This cannot be undone!')) {
                 if (confirm('Really? This will delete all masses and volunteer sign-ups!')) {
                     allData = {
-                        masses: defaultMasses,
+                        masses: copyDefaults(defaultMasses),
                         volunteers: {},
-                        header: { title: 'CHRISTMAS MASSES', date: 'DECEMBER 24-25, 2025' },
-                        notes: []
+                        header: { title: 'CHRISTMAS MASSES', date: 'DECEMBER 24-25, 2026' },
+                        notes: copyDefaults(defaultNotes)
                     };
                     await saveAllData();
                     alert('✅ All data cleared!');
