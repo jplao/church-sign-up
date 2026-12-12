@@ -1147,6 +1147,7 @@
         let currentEditingNoteId = '';
         let adminModeActive = false;
         let allData = null;
+        let sheetLoaded = false;   // true once the Google Sheet has loaded at least once
 
         // Default masses
         const EVE = 'Thursday, December 24, 2026';
@@ -1246,11 +1247,16 @@
             
             if (data) {
                 allData = data;
+                sheetLoaded = true;
                 displayHeader();
                 displayGeneralNotes();
                 displayMasses();
                 hideLoading();
+            } else if (allData) {
+                // Refresh failed: keep showing what was already loaded
+                hideLoading();
             } else {
+                // Sheet unreachable: show the schedule, but saving stays blocked (see saveAllData)
                 allData = {
                     masses: copyDefaults(defaultMasses),
                     volunteers: {},
@@ -1265,6 +1271,13 @@
         }
 
         async function saveAllData() {
+            // Never save unless the real sheet loaded: otherwise sign-ups would look
+            // saved but be lost, and saving could overwrite the sheet with a blank copy.
+            if (!sheetLoaded) {
+                showError('Sign-ups are not working right now because the sign-up sheet could not be reached. Your name was NOT saved. Please try again later.');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
             const success = await saveDataToSheets(allData);
             if (success) {
                 await loadAllData();
